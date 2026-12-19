@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emberfall</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 5 L58 70 L50 95 L42 70 Z' fill='%23ffb347'/></svg>" />
+    <script type="module" crossorigin src="/games/emberfall/assets/main-DvanKRXq.js"></script>
+    <link rel="modulepreload" crossorigin href="/games/emberfall/assets/rapier-D_0Vvnbs.js">
+    <link rel="stylesheet" crossorigin href="/games/emberfall/assets/main-DZ0opmF1.css">
+  </head>
+  <body>
+    <div id="numbers"></div>
+
+    <div id="hud" class="hidden">
+      <div id="vitals">
+        <div class="bar hp"><div id="hp-ghost" class="ghost"></div><div id="hp-fill" class="fill"></div><span id="hp-text"></span></div>
+        <div class="xp-row"><div id="lvl">1</div><div class="bar xp"><div id="xp-fill" class="fill"></div></div></div>
+        <div class="meta-row"><div id="sword-name">Iron Sword</div><div id="gold"><i></i><span id="gold-n">0</span></div></div>
+      </div>
+
+      <div id="quest">
+        <div class="quest-label">Quest</div>
+        <div id="quest-title"></div>
+        <div id="quest-text"></div>
+        <div id="quest-dist"></div>
+        <div id="quest-side" class="hidden"></div>
+      </div>
+
+      <div id="compass" class="hidden"><div id="compass-strip"></div><div class="compass-needle"></div></div>
+      <div id="boss" class="hidden">
+        <div id="boss-name"></div>
+        <div class="bar boss"><div id="boss-ghost" class="ghost"></div><div id="boss-fill" class="fill"></div></div>
+      </div>
+
+      <div id="prompt" class="hidden"></div>
+      <div id="dialog" class="hidden">
+        <div id="dialog-name"></div>
+        <div id="dialog-text"></div>
+        <div class="dialog-hint">E / Click ▸</div>
+      </div>
+
+      <div id="abilities">
+        <div class="slot charge-slot"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20 L15 9 M13 7 l4 -4 l4 4 l-4 4 Z M6 14 l4 4 M3 21 l2 -2"/></svg></div><kbd>Hold LMB</kbd><span>Whirlwind</span></div>
+        <div class="slot" style="--c:#ff8a2a"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 C14 7 19 8 17 14 C16 18 13 20 12 22 C11 20 7 18 7 14 C7 10 11 9 12 2 Z"/></svg></div><div class="cd"></div><kbd>1</kbd><span>Ember Bolt</span></div>
+        <div class="slot" style="--c:#ffc04a"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 L12 15 M8 11 L12 15 L16 11 M4 21 L20 21 M6 18 L9 20 M18 18 L15 20"/></svg></div><div class="cd"></div><kbd>2</kbd><span>Leap Slam</span></div>
+        <div class="slot" style="--c:#ff5a2a"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 12 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 M12 2 v4 M12 18 v4 M2 12 h4 M18 12 h4 M5 5 l3 3 M16 16 l3 3 M5 19 l3 -3 M16 8 l3 -3"/></svg></div><div class="cd"></div><kbd>3</kbd><span>Flame Nova</span></div>
+        <div class="slot potion-slot" style="--c:#ff5a4a"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 2 h4 M10.5 2 v5 C6 8.5 5 12 5 14.5 C5 18.5 8 21.5 12 21.5 C16 21.5 19 18.5 19 14.5 C19 12 18 8.5 13.5 7 V2 M6 13.5 C9 12 15 15 18 13"/></svg></div><div class="cd"></div><kbd>4</kbd><span>Potion</span><b id="potion-n">3</b></div>
+        <div class="slot shield-slot"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 C20 16 16 20 12 22 C8 20 4 16 4 11 V5 Z"/></svg></div><kbd>RMB</kbd><span>Block</span></div>
+      </div>
+      <div id="charge" class="hidden"><div id="charge-fill"></div></div>
+      <div id="combo"><span id="combo-n">0</span><small>hits</small></div>
+
+      <div id="controls">
+        <b>WASD</b> move · <b>Click</b> combo · <b>Hold click</b> charge · <b>Right-click</b> shield (tap to parry) · <b>Q</b> dodge · <b>Middle-click / T</b> lock on · <b>1 2 3</b> abilities · <b>4</b> potion · <b>M</b> map · <b>N</b> music · <b>Shift</b> sprint · <b>E</b> interact · <b>?</b> hide
+        <span class="controls-mini"><b>?</b> controls</span>
+      </div>
+    </div>
+
+    <div id="worldmap" class="hidden">
+      <div class="map-frame">
+        <div class="map-title"><span>The Emberfall Valley</span></div>
+        <div class="map-wrap">
+          <div class="map-inner"><canvas id="map-canvas"></canvas><canvas id="map-fog"></canvas><div id="map-pins"></div></div>
+          <svg class="map-rose" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="30" fill="none" stroke="#5a3a14" stroke-width="1" opacity="0.6"/>
+            <circle cx="50" cy="50" r="26" fill="none" stroke="#5a3a14" stroke-width="0.6" stroke-dasharray="1.5 2.5" opacity="0.6"/>
+            <path d="M50 8 L56 50 L50 92 L44 50 Z" fill="#6a4418" opacity="0.85"/>
+            <path d="M8 50 L50 45 L92 50 L50 55 Z" fill="#6a4418" opacity="0.55"/>
+            <path d="M50 8 L56 50 L50 50 Z" fill="#a8321e"/>
+            <circle cx="50" cy="50" r="3.2" fill="#e8d4a4" stroke="#5a3a14"/>
+            <text x="50" y="6" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#5a3a14">N</text>
+          </svg>
+        </div>
+        <div id="map-hint"></div>
+        <button id="map-close">✕</button>
+      </div>
+    </div>
+    <div id="pause" class="hidden"></div>
+    <div id="shop" class="hidden">
+      <div class="shop-card">
+        <div class="shop-head"><span id="shop-name">Merchant</span><span class="shop-purse"><i></i><b id="shop-gold">0</b></span></div>
+        <div id="shop-list"></div>
+        <div class="shop-hint">Click or press <span id="shop-keys">1–8</span> to buy · E / Esc to leave</div>
+        <button id="shop-close">✕</button>
+      </div>
+    </div>
+    <div id="lock-reticle" class="hidden"><i></i><i></i><i></i><i></i></div>
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+    <div id="callout"></div>
+    <div id="toasts"></div>
+    <div id="tip"></div>
+    <div id="death"><div>You have fallen</div><small>Returning to Emberfall…</small></div>
+    <div id="fade"></div>
+    <div id="victory" class="hidden">
+      <div class="card">
+        <h1>Emberfall is saved</h1>
+        <p>The Stone Warden has fallen and the keep is quiet again.<br />But word has come from Millbrook, far to the south. Open the map (M) and follow the road.</p>
+        <button id="victory-close">Continue</button>
+      </div>
+    </div>
+
+    <div id="start">
+      <div id="title-embers" aria-hidden="true"></div>
+      <div class="card">
+        <h1>Emberfall</h1>
+        <p class="tag">A small sword-and-sunset adventure</p>
+        <div class="keys">
+          <span><b>WASD</b> Move</span><span><b>Mouse</b> Look</span>
+          <span><b>Left click</b> 6-hit combo</span><span><b>Hold click</b> Charge a whirlwind</span>
+          <span><b>Right click</b> Shield · parry</span><span><b>Q / Ctrl</b> Dodge roll</span><span><b>Middle / T</b> Lock on</span>
+          <span><b>1 · 2 · 3</b> Bolt · Leap · Nova</span><span><b>Sprint + click</b> Dash strike</span>
+          <span><b>Space</b> Jump · click to plunge</span><span><b>Shift</b> Sprint</span>
+          <span><b>E</b> Talk / interact / ride</span><span><b>4 / H</b> Drink a potion</span>
+          <span><b>M / Tab</b> World map · travel</span><span><b>G</b> Whistle for your horse</span>
+          <span><b>Esc</b> Pause · journal</span><span><b>Shrines</b> Heal · refill potions</span>
+        </div>
+        <button id="play">Loading…</button>
+        <button id="newgame" class="secondary hidden">New game</button>
+        <div class="press-hint">or press <b>Enter</b></div>
+      </div>
+      <div class="title-credits">Emberfall · v0.1 · made with three.js &amp; Rapier</div>
+    </div>
+
+  </body>
+</html>
